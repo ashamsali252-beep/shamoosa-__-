@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>هدية 12/12</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background-color: #FAF7EE;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      color: #1f1f1f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      overflow: hidden;
+      position: relative;
+    }
+    .hearts { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
+    .heart {
+      position: absolute;
+      bottom: -40px;
+      animation: floatUp var(--d, 3s) ease-out forwards;
+    }
+    @keyframes floatUp {
+      0% { opacity: 0; transform: translateY(0) scale(0.7); }
+      20% { opacity: 1; }
+      100% { opacity: 0; transform: translateY(-90vh) translateX(var(--x, 20px)) scale(1.2); }
+    }
+    .box {
+      position: relative;
+      z-index: 2;
+      max-width: 520px;
+      width: 100%;
+      background: #FFFDF8;
+      border: 2px solid #F4B9A6;
+      border-radius: 28px;
+      padding: 36px 24px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(244, 185, 166, 0.25);
+    }
+    .btn {
+      background: #F4B9A6;
+      color: #161616;
+      border: none;
+      border-radius: 18px;
+      padding: 14px 28px;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .btn:hover { background: #efab95; transform: scale(1.04); }
+    .gift-msg {
+      display: none;
+      margin-top: 24px;
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.6;
+      animation: fadeIn 0.4s ease;
+    }
+    .gift-msg.show { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts" id="hearts"></div>
+  <div class="box">
+    <button class="btn" id="openGift">افتحي هديتج 12/12 ✨</button>
+    <div class="gift-msg" id="giftMsg">
+      مبروك عليج اليوم المميز! تستاهلين كل شي حلو يفرح گلبج ويضحكج من الأعماق 💖✨
+    </div>
+  </div>
+  <script>
+    const btn = document.getElementById("openGift");
+    const msg = document.getElementById("giftMsg");
+    const hearts = document.getElementById("hearts");
+    const icons = ["💖", "✨", "🌸", "💕", "🌟"];
+
+    btn.addEventListener("click", () => {
+      msg.classList.add("show");
+      for (let i = 0; i < 18; i++) {
+        setTimeout(() => {
+          const h = document.createElement("span");
+          h.className = "heart";
+          h.textContent = icons[Math.floor(Math.random() * icons.length)];
+          h.style.left = Math.random() * 94 + "%";
+          h.style.fontSize = (Math.random() * 14 + 20) + "px";
+          h.style.setProperty("--d", (Math.random() * 1.2 + 2.2) + "s");
+          h.style.setProperty("--x", (Math.floor(Math.random() * 80) - 40) + "px");
+          hearts.appendChild(h);
+          setTimeout(() => h.remove(), 3500);
+        }, i * 80);
+      }
+    });
+  </script>
+</body>
+</html>
